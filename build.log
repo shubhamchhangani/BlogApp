@@ -1,0 +1,819 @@
+
+> bright-analyst-blog@0.1.0 build
+> next build
+
+▲ Next.js 16.3.0 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 56ms
+
+  Creating an optimized production build ...
+Turbopack build encountered 3 warnings:
+[next]/internal/font/google/geist_a71539c9.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap
+
+
+[next]/internal/font/google/geist_mono_8d43a2aa.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap
+
+
+[next]/internal/font/google/source_serif_4_cbf28256.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap
+
+
+
+> Build error occurred
+Error: Turbopack build failed with 51 errors:
+./src/lib/blog-data.ts:1:1
+Error: You're importing a module that depends on "server-only". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+[31m[1m>[0m [90m1 |[0m [36mimport[0m [32m"server-only"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m
+  [90m3 |[0m [36mimport[0m { [33mAggregateField[0m } [36mfrom[0m [32m"firebase-admin/firestore"[0m;
+  [90m4 |[0m
+
+Ecmascript file had an error
+
+
+./src/lib/firebase-admin.ts:1:1
+Error: You're importing a module that depends on "server-only". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+[31m[1m>[0m [90m1 |[0m [36mimport[0m [32m"server-only"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m
+  [90m3 |[0m [36mimport[0m { cert, getApps, initializeApp } [36mfrom[0m [32m"firebase-admin/app"[0m;
+  [90m4 |[0m [36mimport[0m { [33mFieldValue[0m, getFirestore } [36mfrom[0m [32m"firebase-admin/firestore"[0m;
+
+Ecmascript file had an error
+
+
+./src/lib/blog-data.ts:1:1
+Error: 'server-only' cannot be imported from a Client Component module
+[31m[1m>[0m [90m1 |[0m [36mimport[0m [32m"server-only"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m
+  [90m3 |[0m [36mimport[0m { [33mAggregateField[0m } [36mfrom[0m [32m"firebase-admin/firestore"[0m;
+  [90m4 |[0m
+
+It should only be used from a Server Component.
+
+
+./src/lib/firebase-admin.ts:1:1
+Error: 'server-only' cannot be imported from a Client Component module
+[31m[1m>[0m [90m1 |[0m [36mimport[0m [32m"server-only"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m2 |[0m
+  [90m3 |[0m [36mimport[0m { cert, getApps, initializeApp } [36mfrom[0m [32m"firebase-admin/app"[0m;
+  [90m4 |[0m [36mimport[0m { [33mFieldValue[0m, getFirestore } [36mfrom[0m [32m"firebase-admin/firestore"[0m;
+
+It should only be used from a Server Component.
+
+
+[next]/internal/font/google/geist_a71539c9.module.css
+Error: next/font: error:
+Failed to fetch Geist from Google Fonts.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+
+[next]/internal/font/google/geist_mono_8d43a2aa.module.css
+Error: next/font: error:
+Failed to fetch Geist Mono from Google Fonts.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+
+[next]/internal/font/google/source_serif_4_cbf28256.module.css
+Error: next/font: error:
+Failed to fetch Source Serif 4 from Google Fonts.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+
+./node_modules/google-auth-library/build/src/auth/googleauth.js:17:25
+Error: Module not found: Can't resolve 'child_process'
+  [90m15 |[0m [33mObject[0m.defineProperty(exports, [32m"__esModule"[0m, { value: [36mtrue[0m });
+  [90m16 |[0m exports.[33mGoogleAuth[0m = exports.[33mGoogleAuthExceptionMessages[0m = [36mvoid[0m [35m0[0m;
+[31m[1m>[0m [90m17 |[0m [36mconst[0m child_process_1 = require([32m"child_process"[0m);
+  [90m   |[0m                         [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m18 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m19 |[0m [36mconst[0m gaxios_1 = require([32m"gaxios"[0m);
+  [90m20 |[0m [36mconst[0m gcpMetadata = require([32m"gcp-metadata"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js:18:22
+Error: Module not found: Can't resolve 'child_process'
+  [90m16 |[0m exports.[33mPluggableAuthHandler[0m = exports.[33mExecutableError[0m = [36mvoid[0m [35m0[0m;
+  [90m17 |[0m [36mconst[0m executable_response_1 = require([32m"./executable-response"[0m);
+[31m[1m>[0m [90m18 |[0m [36mconst[0m childProcess = require([32m"child_process"[0m);
+  [90m   |[0m                      [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m19 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m20 |[0m /**
+  [90m21 |[0m  * [33mError[0m thrown [36mfrom[0m the executable run by [33mPluggableAuthClient[0m.
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-gax/build/src/grpc.js:56:25
+Error: Module not found: Can't resolve 'child_process'
+  [90m54 |[0m exports.[33mGoogleProtoFilesRoot[0m = exports.[33mGrpcClient[0m = exports.[33mClientStub[0m = [36mvoid[0m [35m0[0m;
+  [90m55 |[0m [36mconst[0m grpcProtoLoader = __importStar(require([32m"@grpc/proto-loader"[0m));
+[31m[1m>[0m [90m56 |[0m [36mconst[0m child_process_1 = require([32m"child_process"[0m);
+  [90m   |[0m                         [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m57 |[0m [36mconst[0m fs = __importStar(require([32m"fs"[0m));
+  [90m58 |[0m [36mconst[0m google_auth_library_1 = require([32m"google-auth-library"[0m);
+  [90m59 |[0m [36mconst[0m grpc = __importStar(require([32m"@grpc/grpc-js"[0m));
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-gax/node_modules/google-auth-library/build/src/auth/googleauth.js:17:25
+Error: Module not found: Can't resolve 'child_process'
+  [90m15 |[0m [33mObject[0m.defineProperty(exports, [32m"__esModule"[0m, { value: [36mtrue[0m });
+  [90m16 |[0m exports.[33mGoogleAuth[0m = exports.[33mGoogleAuthExceptionMessages[0m = [36mvoid[0m [35m0[0m;
+[31m[1m>[0m [90m17 |[0m [36mconst[0m child_process_1 = require([32m"child_process"[0m);
+  [90m   |[0m                         [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m18 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m19 |[0m [36mconst[0m gaxios_1 = require([32m"gaxios"[0m);
+  [90m20 |[0m [36mconst[0m gcpMetadata = require([32m"gcp-metadata"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-gax/node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js:18:22
+Error: Module not found: Can't resolve 'child_process'
+  [90m16 |[0m exports.[33mPluggableAuthHandler[0m = exports.[33mExecutableError[0m = [36mvoid[0m [35m0[0m;
+  [90m17 |[0m [36mconst[0m executable_response_1 = require([32m"./executable-response"[0m);
+[31m[1m>[0m [90m18 |[0m [36mconst[0m childProcess = require([32m"child_process"[0m);
+  [90m   |[0m                      [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m19 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m20 |[0m /**
+  [90m21 |[0m  * [33mError[0m thrown [36mfrom[0m the executable run by [33mPluggableAuthClient[0m.
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/resolver-dns.js:21:15
+Error: Module not found: Can't resolve 'dns'
+  [90m19 |[0m exports.setup = setup;
+  [90m20 |[0m [36mconst[0m resolver_1 = require([32m"./resolver"[0m);
+[31m[1m>[0m [90m21 |[0m [36mconst[0m dns_1 = require([32m"dns"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^[0m
+  [90m22 |[0m [36mconst[0m service_config_1 = require([32m"./service-config"[0m);
+  [90m23 |[0m [36mconst[0m constants_1 = require([32m"./constants"[0m);
+  [90m24 |[0m [36mconst[0m call_interface_1 = require([32m"./call-interface"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/certificate-provider.js:20:12
+Error: Module not found: Can't resolve 'fs'
+  [90m18 |[0m [33mObject[0m.defineProperty(exports, [32m"__esModule"[0m, { value: [36mtrue[0m });
+  [90m19 |[0m exports.[33mFileWatcherCertificateProvider[0m = [36mvoid[0m [35m0[0m;
+[31m[1m>[0m [90m20 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m21 |[0m [36mconst[0m logging = require([32m"./logging"[0m);
+  [90m22 |[0m [36mconst[0m constants_1 = require([32m"./constants"[0m);
+  [90m23 |[0m [36mconst[0m util_1 = require([32m"util"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/tls-helpers.js:21:12
+Error: Module not found: Can't resolve 'fs'
+  [90m19 |[0m exports.[33mCIPHER_SUITES[0m = [36mvoid[0m [35m0[0m;
+  [90m20 |[0m exports.getDefaultRootsData = getDefaultRootsData;
+[31m[1m>[0m [90m21 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m22 |[0m exports.[33mCIPHER_SUITES[0m = process.env.[33mGRPC_SSL_CIPHER_SUITES[0m;
+  [90m23 |[0m [36mconst[0m [33mDEFAULT_ROOTS_FILE_PATH[0m = process.env.[33mGRPC_DEFAULT_SSL_ROOTS_FILE_PATH[0m;
+  [90m24 |[0m [36mlet[0m defaultRootsData = [36mnull[0m;
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/proto-loader/build/src/util.js:21:12
+Error: Module not found: Can't resolve 'fs'
+  [90m19 |[0m [33mObject[0m.defineProperty(exports, [32m"__esModule"[0m, { value: [36mtrue[0m });
+  [90m20 |[0m exports.addCommonProtos = exports.loadProtosWithOptionsSync = exports.loadProtosWithOption...
+[31m[1m>[0m [90m21 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m22 |[0m [36mconst[0m path = require([32m"path"[0m);
+  [90m23 |[0m [36mconst[0m [33mProtobuf[0m = require([32m"protobufjs"[0m);
+  [90m24 |[0m [36mfunction[0m addIncludePathResolver(root, includePaths) {
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/firebase-admin/lib/app/credential-internal.js:23:12
+Error: Module not found: Can't resolve 'fs'
+  [90m21 |[0m exports.isApplicationDefault = isApplicationDefault;
+  [90m22 |[0m exports.getApplicationDefault = getApplicationDefault;
+[31m[1m>[0m [90m23 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m24 |[0m [36mconst[0m node_crypto_1 = require([32m"node:crypto"[0m);
+  [90m25 |[0m [36mconst[0m google_auth_library_1 = require([32m"google-auth-library"[0m);
+  [90m26 |[0m [36mconst[0m error_1 = require([32m"./error"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/firebase-admin/lib/app/lifecycle.js:25:12
+Error: Module not found: Can't resolve 'fs'
+  [90m23 |[0m exports.getApps = getApps;
+  [90m24 |[0m exports.deleteApp = deleteApp;
+[31m[1m>[0m [90m25 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m26 |[0m [36mconst[0m validator = require([32m"../utils/validator"[0m);
+  [90m27 |[0m [36mconst[0m error_1 = require([32m"./error"[0m);
+  [90m28 |[0m [36mconst[0m credential_internal_1 = require([32m"./credential-internal"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/gcp-metadata/build/src/gcp-residency.js:24:14
+Error: Module not found: Can't resolve 'fs'
+  [90m22 |[0m exports.isGoogleComputeEngine = isGoogleComputeEngine;
+  [90m23 |[0m exports.detectGCPResidency = detectGCPResidency;
+[31m[1m>[0m [90m24 |[0m [36mconst[0m fs_1 = require([32m"fs"[0m);
+  [90m   |[0m              [31m[1m^^^^^^^^^^^^^[0m
+  [90m25 |[0m [36mconst[0m os_1 = require([32m"os"[0m);
+  [90m26 |[0m /**
+  [90m27 |[0m  * [33mKnown[0m paths unique to [33mGoogle[0m [33mCompute[0m [33mEngine[0m [33mLinux[0m instances
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-auth-library/build/src/auth/certificatesubjecttokensupplier.js:18:12
+Error: Module not found: Can't resolve 'fs'
+  [90m16 |[0m exports.[33mCertificateSubjectTokenSupplier[0m = exports.[33mInvalidConfigurationError[0m = exports.[33mCert...[0m
+  [90m17 |[0m [36mconst[0m util_1 = require([32m"../util"[0m);
+[31m[1m>[0m [90m18 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m19 |[0m [36mconst[0m crypto_1 = require([32m"crypto"[0m);
+  [90m20 |[0m [36mconst[0m https = require([32m"https"[0m);
+  [90m21 |[0m exports.[33mCERTIFICATE_CONFIGURATION_ENV_VARIABLE[0m = [32m'GOOGLE_API_CERTIFICATE_CONFIG'[0m;
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-auth-library/build/src/auth/filesubjecttokensupplier.js:18:12
+Error: Module not found: Can't resolve 'fs'
+  [90m16 |[0m exports.[33mFileSubjectTokenSupplier[0m = [36mvoid[0m [35m0[0m;
+  [90m17 |[0m [36mconst[0m util_1 = require([32m"util"[0m);
+[31m[1m>[0m [90m18 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m19 |[0m [90m// fs.readfile is undefined in browser karma tests causing[0m
+  [90m20 |[0m [90m// `npm run browser-test` to fail as test.oauth2.ts imports this file via[0m
+  [90m21 |[0m [90m// src/index.ts.[0m
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-auth-library/build/src/auth/gdchclient.js:18:12
+Error: Module not found: Can't resolve 'fs'
+  [90m16 |[0m exports.[33mGdchClient[0m = exports.[33mGDCH_SERVICE_ACCOUNT_TYPE[0m = [36mvoid[0m [35m0[0m;
+  [90m17 |[0m [36mconst[0m crypto = require([32m"crypto"[0m);
+[31m[1m>[0m [90m18 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m19 |[0m [36mconst[0m https = require([32m"https"[0m);
+  [90m20 |[0m [36mconst[0m oauth2client_1 = require([32m"./oauth2client"[0m);
+  [90m21 |[0m [36mconst[0m [33mDEFAULT_LIFETIME_IN_SECONDS[0m = [35m3600[0m;
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-auth-library/build/src/auth/googleauth.js:18:12
+Error: Module not found: Can't resolve 'fs'
+  [90m16 |[0m exports.[33mGoogleAuth[0m = exports.[33mGoogleAuthExceptionMessages[0m = [36mvoid[0m [35m0[0m;
+  [90m17 |[0m [36mconst[0m child_process_1 = require([32m"child_process"[0m);
+[31m[1m>[0m [90m18 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m19 |[0m [36mconst[0m gaxios_1 = require([32m"gaxios"[0m);
+  [90m20 |[0m [36mconst[0m gcpMetadata = require([32m"gcp-metadata"[0m);
+  [90m21 |[0m [36mconst[0m os = require([32m"os"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js:19:12
+Error: Module not found: Can't resolve 'fs'
+  [90m17 |[0m [36mconst[0m executable_response_1 = require([32m"./executable-response"[0m);
+  [90m18 |[0m [36mconst[0m childProcess = require([32m"child_process"[0m);
+[31m[1m>[0m [90m19 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m20 |[0m [90m/**[0m
+  [90m21 |[0m [90m * Error thrown from the executable run by PluggableAuthClient.[0m
+  [90m22 |[0m [90m */[0m
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-auth-library/build/src/gtoken/getCredentials.js:18:12
+Error: Module not found: Can't resolve 'fs'
+  [90m16 |[0m exports.getCredentials = getCredentials;
+  [90m17 |[0m [36mconst[0m path = require([32m"path"[0m);
+[31m[1m>[0m [90m18 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m19 |[0m [36mconst[0m util_1 = require([32m"util"[0m);
+  [90m20 |[0m [36mconst[0m errorWithCode_1 = require([32m"./errorWithCode"[0m);
+  [90m21 |[0m [36mconst[0m readFile = fs.readFile
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-auth-library/build/src/util.js:22:12
+Error: Module not found: Can't resolve 'fs'
+  [90m20 |[0m exports.isValidFile = isValidFile;
+  [90m21 |[0m exports.getWellKnownCertificateConfigFileLocation = getWellKnownCertificateConfigFileLocat...
+[31m[1m>[0m [90m22 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m23 |[0m [36mconst[0m os = require([32m"os"[0m);
+  [90m24 |[0m [36mconst[0m path = require([32m"path"[0m);
+  [90m25 |[0m [36mconst[0m [33mWELL_KNOWN_CERTIFICATE_CONFIG_FILE[0m = [32m'certificate_config.json'[0m;
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-gax/build/src/grpc.js:57:25
+Error: Module not found: Can't resolve 'fs'
+  [90m55 |[0m [36mconst[0m grpcProtoLoader = __importStar(require([32m"@grpc/proto-loader"[0m));
+  [90m56 |[0m [36mconst[0m child_process_1 = require([32m"child_process"[0m);
+[31m[1m>[0m [90m57 |[0m [36mconst[0m fs = __importStar(require([32m"fs"[0m));
+  [90m   |[0m                         [31m[1m^^^^^^^^^^^^^[0m
+  [90m58 |[0m [36mconst[0m google_auth_library_1 = require([32m"google-auth-library"[0m);
+  [90m59 |[0m [36mconst[0m grpc = __importStar(require([32m"@grpc/grpc-js"[0m));
+  [90m60 |[0m [36mconst[0m os = __importStar(require([32m"os"[0m));
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-gax/node_modules/google-auth-library/build/src/auth/certificatesubjecttokensupplier.js:18:12
+Error: Module not found: Can't resolve 'fs'
+  [90m16 |[0m exports.[33mCertificateSubjectTokenSupplier[0m = exports.[33mInvalidConfigurationError[0m = exports.[33mCert...[0m
+  [90m17 |[0m [36mconst[0m util_1 = require([32m"../util"[0m);
+[31m[1m>[0m [90m18 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m19 |[0m [36mconst[0m crypto_1 = require([32m"crypto"[0m);
+  [90m20 |[0m [36mconst[0m https = require([32m"https"[0m);
+  [90m21 |[0m exports.[33mCERTIFICATE_CONFIGURATION_ENV_VARIABLE[0m = [32m'GOOGLE_API_CERTIFICATE_CONFIG'[0m;
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-gax/node_modules/google-auth-library/build/src/auth/filesubjecttokensupplier.js:18:12
+Error: Module not found: Can't resolve 'fs'
+  [90m16 |[0m exports.[33mFileSubjectTokenSupplier[0m = [36mvoid[0m [35m0[0m;
+  [90m17 |[0m [36mconst[0m util_1 = require([32m"util"[0m);
+[31m[1m>[0m [90m18 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m19 |[0m [90m// fs.readfile is undefined in browser karma tests causing[0m
+  [90m20 |[0m [90m// `npm run browser-test` to fail as test.oauth2.ts imports this file via[0m
+  [90m21 |[0m [90m// src/index.ts.[0m
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-gax/node_modules/google-auth-library/build/src/auth/googleauth.js:18:12
+Error: Module not found: Can't resolve 'fs'
+  [90m16 |[0m exports.[33mGoogleAuth[0m = exports.[33mGoogleAuthExceptionMessages[0m = [36mvoid[0m [35m0[0m;
+  [90m17 |[0m [36mconst[0m child_process_1 = require([32m"child_process"[0m);
+[31m[1m>[0m [90m18 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m19 |[0m [36mconst[0m gaxios_1 = require([32m"gaxios"[0m);
+  [90m20 |[0m [36mconst[0m gcpMetadata = require([32m"gcp-metadata"[0m);
+  [90m21 |[0m [36mconst[0m os = require([32m"os"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-gax/node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js:19:12
+Error: Module not found: Can't resolve 'fs'
+  [90m17 |[0m [36mconst[0m executable_response_1 = require([32m"./executable-response"[0m);
+  [90m18 |[0m [36mconst[0m childProcess = require([32m"child_process"[0m);
+[31m[1m>[0m [90m19 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m20 |[0m [90m/**[0m
+  [90m21 |[0m [90m * Error thrown from the executable run by PluggableAuthClient.[0m
+  [90m22 |[0m [90m */[0m
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-gax/node_modules/google-auth-library/build/src/util.js:22:12
+Error: Module not found: Can't resolve 'fs'
+  [90m20 |[0m exports.isValidFile = isValidFile;
+  [90m21 |[0m exports.getWellKnownCertificateConfigFileLocation = getWellKnownCertificateConfigFileLocat...
+[31m[1m>[0m [90m22 |[0m [36mconst[0m fs = require([32m"fs"[0m);
+  [90m   |[0m            [31m[1m^^^^^^^^^^^^^[0m
+  [90m23 |[0m [36mconst[0m os = require([32m"os"[0m);
+  [90m24 |[0m [36mconst[0m path = require([32m"path"[0m);
+  [90m25 |[0m [36mconst[0m [33mWELL_KNOWN_CERTIFICATE_CONFIG_FILE[0m = [32m'certificate_config.json'[0m;
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/google-gax/node_modules/gtoken/build/cjs/src/index.cjs:7:34
+Error: Module not found: Can't resolve 'fs'
+  [90m 5 |[0m });
+  [90m 6 |[0m exports.[33mGoogleToken[0m = [36mvoid[0m [35m0[0m;
+[31m[1m>[0m [90m 7 |[0m [36mvar[0m fs = _interopRequireWildcard(require([32m"fs"[0m));
+  [90m   |[0m                                  [31m[1m^^^^^^^^^^^^^[0m
+  [90m 8 |[0m [36mvar[0m _gaxios = require([32m"gaxios"[0m);
+  [90m 9 |[0m [36mvar[0m jws = _interopRequireWildcard(require([32m"jws"[0m));
+  [90m10 |[0m [36mvar[0m path = _interopRequireWildcard(require([32m"path"[0m));
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/load-balancing-call.js:28:15
+Error: Module not found: Can't resolve 'http2'
+  [90m26 |[0m [36mconst[0m logging = require([32m"./logging"[0m);
+  [90m27 |[0m [36mconst[0m control_plane_status_1 = require([32m"./control-plane-status"[0m);
+[31m[1m>[0m [90m28 |[0m [36mconst[0m http2 = require([32m"http2"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^^^[0m
+  [90m29 |[0m [36mconst[0m [33mTRACER_NAME[0m = [32m'load_balancing_call'[0m;
+  [90m30 |[0m [36mclass[0m [33mLoadBalancingCall[0m {
+  [90m31 |[0m     constructor(channel, callConfig, methodName, host, credentials, deadline, callNumber) {
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/server-interceptors.js:24:15
+Error: Module not found: Can't resolve 'http2'
+  [90m22 |[0m [36mconst[0m metadata_1 = require([32m"./metadata"[0m);
+  [90m23 |[0m [36mconst[0m constants_1 = require([32m"./constants"[0m);
+[31m[1m>[0m [90m24 |[0m [36mconst[0m http2 = require([32m"http2"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^^^[0m
+  [90m25 |[0m [36mconst[0m error_1 = require([32m"./error"[0m);
+  [90m26 |[0m [36mconst[0m zlib = require([32m"zlib"[0m);
+  [90m27 |[0m [36mconst[0m stream_decoder_1 = require([32m"./stream-decoder"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/server.js:54:15
+Error: Module not found: Can't resolve 'http2'
+  [90m52 |[0m [33mObject[0m.defineProperty(exports, [32m"__esModule"[0m, { value: [36mtrue[0m });
+  [90m53 |[0m exports.[33mServer[0m = [36mvoid[0m [35m0[0m;
+[31m[1m>[0m [90m54 |[0m [36mconst[0m http2 = require([32m"http2"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^^^[0m
+  [90m55 |[0m [36mconst[0m util = require([32m"util"[0m);
+  [90m56 |[0m [36mconst[0m constants_1 = require([32m"./constants"[0m);
+  [90m57 |[0m [36mconst[0m server_call_1 = require([32m"./server-call"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/subchannel-call.js:20:15
+Error: Module not found: Can't resolve 'http2'
+  [90m18 |[0m [33mObject[0m.defineProperty(exports, [32m"__esModule"[0m, { value: [36mtrue[0m });
+  [90m19 |[0m exports.[33mHttp2SubchannelCall[0m = [36mvoid[0m [35m0[0m;
+[31m[1m>[0m [90m20 |[0m [36mconst[0m http2 = require([32m"http2"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^^^[0m
+  [90m21 |[0m [36mconst[0m os = require([32m"os"[0m);
+  [90m22 |[0m [36mconst[0m constants_1 = require([32m"./constants"[0m);
+  [90m23 |[0m [36mconst[0m metadata_1 = require([32m"./metadata"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/transport.js:20:15
+Error: Module not found: Can't resolve 'http2'
+  [90m18 |[0m [33mObject[0m.defineProperty(exports, [32m"__esModule"[0m, { value: [36mtrue[0m });
+  [90m19 |[0m exports.[33mHttp2SubchannelConnector[0m = [36mvoid[0m [35m0[0m;
+[31m[1m>[0m [90m20 |[0m [36mconst[0m http2 = require([32m"http2"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^^^[0m
+  [90m21 |[0m [36mconst[0m tls_1 = require([32m"tls"[0m);
+  [90m22 |[0m [36mconst[0m channelz_1 = require([32m"./channelz"[0m);
+  [90m23 |[0m [36mconst[0m constants_1 = require([32m"./constants"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/channelz.js:24:15
+Error: Module not found: Can't resolve 'net'
+  [90m22 |[0m exports.getChannelzServiceDefinition = getChannelzServiceDefinition;
+  [90m23 |[0m exports.setup = setup;
+[31m[1m>[0m [90m24 |[0m [36mconst[0m net_1 = require([32m"net"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^[0m
+  [90m25 |[0m [36mconst[0m ordered_map_1 = require([32m"@js-sdsl/ordered-map"[0m);
+  [90m26 |[0m [36mconst[0m connectivity_state_1 = require([32m"./connectivity-state"[0m);
+  [90m27 |[0m [36mconst[0m constants_1 = require([32m"./constants"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/http_proxy.js:24:15
+Error: Module not found: Can't resolve 'net'
+  [90m22 |[0m [36mconst[0m logging_1 = require([32m"./logging"[0m);
+  [90m23 |[0m [36mconst[0m constants_1 = require([32m"./constants"[0m);
+[31m[1m>[0m [90m24 |[0m [36mconst[0m net_1 = require([32m"net"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^[0m
+  [90m25 |[0m [36mconst[0m http = require([32m"http"[0m);
+  [90m26 |[0m [36mconst[0m logging = require([32m"./logging"[0m);
+  [90m27 |[0m [36mconst[0m subchannel_address_1 = require([32m"./subchannel-address"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/load-balancer-pick-first.js:29:15
+Error: Module not found: Can't resolve 'net'
+  [90m27 |[0m [36mconst[0m constants_1 = require([32m"./constants"[0m);
+  [90m28 |[0m [36mconst[0m subchannel_address_2 = require([32m"./subchannel-address"[0m);
+[31m[1m>[0m [90m29 |[0m [36mconst[0m net_1 = require([32m"net"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^[0m
+  [90m30 |[0m [36mconst[0m call_interface_1 = require([32m"./call-interface"[0m);
+  [90m31 |[0m [36mconst[0m [33mTRACER_NAME[0m = [32m'pick_first'[0m;
+  [90m32 |[0m [36mfunction[0m trace(text) {
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/resolver-dns.js:29:15
+Error: Module not found: Can't resolve 'net'
+  [90m27 |[0m [36mconst[0m constants_2 = require([32m"./constants"[0m);
+  [90m28 |[0m [36mconst[0m uri_parser_1 = require([32m"./uri-parser"[0m);
+[31m[1m>[0m [90m29 |[0m [36mconst[0m net_1 = require([32m"net"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^[0m
+  [90m30 |[0m [36mconst[0m backoff_timeout_1 = require([32m"./backoff-timeout"[0m);
+  [90m31 |[0m [36mconst[0m environment_1 = require([32m"./environment"[0m);
+  [90m32 |[0m [36mconst[0m [33mTRACER_NAME[0m = [32m'dns_resolver'[0m;
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/resolver-ip.js:19:15
+Error: Module not found: Can't resolve 'net'
+  [90m17 |[0m [33mObject[0m.defineProperty(exports, [32m"__esModule"[0m, { value: [36mtrue[0m });
+  [90m18 |[0m exports.setup = setup;
+[31m[1m>[0m [90m19 |[0m [36mconst[0m net_1 = require([32m"net"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^[0m
+  [90m20 |[0m [36mconst[0m call_interface_1 = require([32m"./call-interface"[0m);
+  [90m21 |[0m [36mconst[0m constants_1 = require([32m"./constants"[0m);
+  [90m22 |[0m [36mconst[0m metadata_1 = require([32m"./metadata"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/subchannel-address.js:27:15
+Error: Module not found: Can't resolve 'net'
+  [90m25 |[0m exports.endpointToString = endpointToString;
+  [90m26 |[0m exports.endpointHasAddress = endpointHasAddress;
+[31m[1m>[0m [90m27 |[0m [36mconst[0m net_1 = require([32m"net"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^[0m
+  [90m28 |[0m [36mfunction[0m isTcpSubchannelAddress(address) {
+  [90m29 |[0m     [36mreturn[0m [32m'port'[0m [36min[0m address;
+  [90m30 |[0m }
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/transport.js:29:13
+Error: Module not found: Can't resolve 'net'
+  [90m27 |[0m [36mconst[0m subchannel_address_1 = require([32m"./subchannel-address"[0m);
+  [90m28 |[0m [36mconst[0m uri_parser_1 = require([32m"./uri-parser"[0m);
+[31m[1m>[0m [90m29 |[0m [36mconst[0m net = require([32m"net"[0m);
+  [90m   |[0m             [31m[1m^^^^^^^^^^^^^^[0m
+  [90m30 |[0m [36mconst[0m subchannel_call_1 = require([32m"./subchannel-call"[0m);
+  [90m31 |[0m [36mconst[0m call_number_1 = require([32m"./call-number"[0m);
+  [90m32 |[0m [36mconst[0m [33mTRACER_NAME[0m = [32m'transport'[0m;
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/agent-base/dist/index.js:30:26
+Error: Module not found: Can't resolve 'net'
+  [90m28 |[0m [33mObject[0m.defineProperty(exports, [32m"__esModule"[0m, { value: [36mtrue[0m });
+  [90m29 |[0m exports.[33mAgent[0m = [36mvoid[0m [35m0[0m;
+[31m[1m>[0m [90m30 |[0m [36mconst[0m net = __importStar(require([32m"net"[0m));
+  [90m   |[0m                          [31m[1m^^^^^^^^^^^^^^[0m
+  [90m31 |[0m [36mconst[0m http = __importStar(require([32m"http"[0m));
+  [90m32 |[0m [36mconst[0m https_1 = require([32m"https"[0m);
+  [90m33 |[0m __exportStar(require([32m"./helpers"[0m), exports);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/https-proxy-agent/dist/index.js:30:26
+Error: Module not found: Can't resolve 'net'
+  [90m28 |[0m [33mObject[0m.defineProperty(exports, [32m"__esModule"[0m, { value: [36mtrue[0m });
+  [90m29 |[0m exports.[33mHttpsProxyAgent[0m = [36mvoid[0m [35m0[0m;
+[31m[1m>[0m [90m30 |[0m [36mconst[0m net = __importStar(require([32m"net"[0m));
+  [90m   |[0m                          [31m[1m^^^^^^^^^^^^^^[0m
+  [90m31 |[0m [36mconst[0m tls = __importStar(require([32m"tls"[0m));
+  [90m32 |[0m [36mconst[0m assert_1 = __importDefault(require([32m"assert"[0m));
+  [90m33 |[0m [36mconst[0m debug_1 = __importDefault(require([32m"debug"[0m));
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/channel-credentials.js:21:15
+Error: Module not found: Can't resolve 'tls'
+  [90m19 |[0m exports.[33mChannelCredentials[0m = [36mvoid[0m [35m0[0m;
+  [90m20 |[0m exports.createCertificateProviderChannelCredentials = createCertificateProviderChannelCred...
+[31m[1m>[0m [90m21 |[0m [36mconst[0m tls_1 = require([32m"tls"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^[0m
+  [90m22 |[0m [36mconst[0m call_credentials_1 = require([32m"./call-credentials"[0m);
+  [90m23 |[0m [36mconst[0m tls_helpers_1 = require([32m"./tls-helpers"[0m);
+  [90m24 |[0m [36mconst[0m uri_parser_1 = require([32m"./uri-parser"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/server-interceptors.js:29:15
+Error: Module not found: Can't resolve 'tls'
+  [90m27 |[0m [36mconst[0m stream_decoder_1 = require([32m"./stream-decoder"[0m);
+  [90m28 |[0m [36mconst[0m logging = require([32m"./logging"[0m);
+[31m[1m>[0m [90m29 |[0m [36mconst[0m tls_1 = require([32m"tls"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^[0m
+  [90m30 |[0m [36mconst[0m orca_1 = require([32m"./orca"[0m);
+  [90m31 |[0m [36mconst[0m [33mTRACER_NAME[0m = [32m'server_call'[0m;
+  [90m32 |[0m [36mfunction[0m trace(text) {
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/@grpc/grpc-js/build/src/transport.js:21:15
+Error: Module not found: Can't resolve 'tls'
+  [90m19 |[0m exports.[33mHttp2SubchannelConnector[0m = [36mvoid[0m [35m0[0m;
+  [90m20 |[0m [36mconst[0m http2 = require([32m"http2"[0m);
+[31m[1m>[0m [90m21 |[0m [36mconst[0m tls_1 = require([32m"tls"[0m);
+  [90m   |[0m               [31m[1m^^^^^^^^^^^^^^[0m
+  [90m22 |[0m [36mconst[0m channelz_1 = require([32m"./channelz"[0m);
+  [90m23 |[0m [36mconst[0m constants_1 = require([32m"./constants"[0m);
+  [90m24 |[0m [36mconst[0m http_proxy_1 = require([32m"./http_proxy"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/https-proxy-agent/dist/index.js:31:26
+Error: Module not found: Can't resolve 'tls'
+  [90m29 |[0m exports.[33mHttpsProxyAgent[0m = [36mvoid[0m [35m0[0m;
+  [90m30 |[0m [36mconst[0m net = __importStar(require([32m"net"[0m));
+[31m[1m>[0m [90m31 |[0m [36mconst[0m tls = __importStar(require([32m"tls"[0m));
+  [90m   |[0m                          [31m[1m^^^^^^^^^^^^^^[0m
+  [90m32 |[0m [36mconst[0m assert_1 = __importDefault(require([32m"assert"[0m));
+  [90m33 |[0m [36mconst[0m debug_1 = __importDefault(require([32m"debug"[0m));
+  [90m34 |[0m [36mconst[0m agent_base_1 = require([32m"agent-base"[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (./src/lib/blog-data.ts:1:1)
+    at <unknown> (./src/lib/firebase-admin.ts:1:1)
+    at <unknown> (./src/lib/blog-data.ts:1:1)
+    at <unknown> (./src/lib/firebase-admin.ts:1:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/resolver-dns.js:21:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/certificate-provider.js:20:12)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/tls-helpers.js:21:12)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/proto-loader/build/src/util.js:21:12)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/load-balancing-call.js:28:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/server-interceptors.js:24:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/server.js:54:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/subchannel-call.js:20:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/transport.js:20:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/channelz.js:24:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/http_proxy.js:24:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/load-balancer-pick-first.js:29:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/resolver-dns.js:29:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/resolver-ip.js:19:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/subchannel-address.js:27:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/transport.js:29:13)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/channel-credentials.js:21:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/server-interceptors.js:29:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at ./node_modules/ (grpc/grpc-js/build/src/transport.js:21:15)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)

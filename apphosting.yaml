@@ -1,0 +1,10 @@
+# Firebase App Hosting config — https://firebase.google.com/docs/app-hosting/configure
+# No env vars needed: firebase-admin uses Application Default Credentials in
+# this environment automatically (see src/lib/firebase-admin.ts) — the
+# GOOGLE_APPLICATION_CREDENTIALS file path in .env.local is local-dev-only.
+runConfig:
+  minInstances: 0 # scales to zero between visits — fine for a low-traffic blog, avoids idle cost
+  maxInstances: 10
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512

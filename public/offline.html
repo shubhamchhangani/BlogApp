@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>You're offline | Bright Analyst Blog</title>
+    <style>
+      :root {
+        --background: #ffffff;
+        --foreground: #2a231b;
+        --primary: #8a6323;
+        --muted: #948767;
+        --border: #ded9c8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background: #0e0c0a;
+          --foreground: #f0ede4;
+          --primary: #c99a4a;
+          --muted: #a89f88;
+          --border: #332d22;
+        }
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--background);
+        color: var(--foreground);
+        font-family: system-ui, -apple-system, sans-serif;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      .card {
+        max-width: 420px;
+        width: 100%;
+        text-align: center;
+      }
+      .icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--primary), transparent 85%);
+        margin-bottom: 1.5rem;
+      }
+      h1 { font-size: 1.5rem; font-weight: 700; }
+      p  { margin-top: 0.75rem; opacity: 0.7; line-height: 1.6; }
+      a  {
+        display: inline-block;
+        margin-top: 1.5rem;
+        padding: 0.6rem 1.4rem;
+        background: var(--primary);
+        color: #fffdf8;
+        text-decoration: none;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary)">
+          <line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.56 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/>
+        </svg>
+      </div>
+      <h1>You&rsquo;re offline</h1>
+      <p>It looks like you&rsquo;ve lost your connection. Check your network and try again.</p>
+      <a href="/latest" onclick="location.reload(); return false;">Try again</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+First Detailed Prompt --> So now you have so many so many screenshots of the medium platform we are also building the same type of app for our bright analyst company but only focused in Finance , Stock Market , Stocks, Etfs , Investing , CFAs , Investment Advisory, Investment Agencies etc all about finance, investment , market etc we have just only build the boilerplate blog app so fow moving forward we need to build the design docs for the frontend -> Desktop, tablet, Mobile First , ui, ux, css library usage , frontend system design, SEO, caching , Searching algorithm,  Databases Desgin Doc -> Using firestore databases in the best way possible for security, performance and all about database design archetecture for large set of features we need to build so for features we need most almost all the medium features related to our use cases  so ask me all of the question you have curiosity thinking about all of the scenioris and all of the cases,   Backend Archetecture Design Doc -> think about what we need in our backend , what language we need to use because we are using the firestore and firebase as baas but we will need the middle layers also to make it more and more robust and secure and works best in all of the sceniorios -> When building a Medium clone with Firebase and Firestore, focus on these backend architecture considerations:
+
+NoSQL Data Modeling: Firestore lacks JOINs. Denormalize data by duplicating read-heavy fields (e.g., embedding author details directly into Posts documents) to minimize expensive queries.
+
+Collection Strategy: Use root collections for global feeds (Posts) and sub-collections for isolated data (Users/{id}/Bookmarks).
+
+Cloud Functions: Use Firebase Cloud Functions for background tasks like aggregating "clap" counts or generating follower feeds.
+
+Security: Write strict Security Rules to ensure only authenticated authors can edit their articles.
+
+Pagination: Use cursor-based queries (startAfter) for infinite scrolling feeds.   ..  For a Medium clone in Firestore, keep your data structure flat and denormalized:
+
+users Collection: Store core profile data. Use subcollections like users/{userId}/followers and users/{userId}/bookmarks for isolated records.
+
+posts Collection: Keep this as a root collection for easy global querying (e.g., trending feeds). Denormalize by embedding the author's name and avatarUrl directly into the post document to eliminate secondary lookups.
+
+comments Collection: Structure as a subcollection (posts/{postId}/comments) if you only fetch comments when viewing a specific post.
+
+User Feeds: Pre-compute feeds using a fan-out architecture. Use Cloud Functions to copy post references into a users/{userId}/feed subcollection for fast reads.Main Main thing --> see all the screenshots very very carefully for getting all the ideas of all of the detailed features plan we are not cloning the medium but we are getting all in inspiration from the medium for building our own creative unique subjective experience Reading and Writing App. like this for all the functions.   create all Design Docs files which we will use in all of our future development so that we save tokens in future also there are other use cases of the docs as well

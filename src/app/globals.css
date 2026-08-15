@@ -1,0 +1,438 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Tailwind's `dark:` variant defaults to the `prefers-color-scheme` MEDIA
+   QUERY, completely independent of the [data-theme] attribute system below
+   — a real bug found 2026-08-07: shadcn/ui's generated components
+   (button.tsx, tabs.tsx, badge.tsx, etc.) all ship `dark:` utility classes
+   from their defaults, and `dark:prose-invert` on the article body
+   ([slug]/page.tsx, post-editor.tsx) has the same problem. Without this
+   override, picking "White" while the OS is in dark mode (or vice versa)
+   leaves those specific utilities still following the OS instead of the
+   explicit in-app choice, even though the CSS custom properties
+   (--background etc.) correctly follow [data-theme]. This redefines what
+   `dark:` means, project-wide, to track the same attribute next-themes
+   writes on <html> — no per-component changes needed. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Mirrors report-engine's shared/report-design-tokens.json (also duplicated
+   into marketing-engine and bright-analyst-internal — no shared-package
+   mechanism exists across these repos, see those repos' brand_tokens.py /
+   chart-theme.ts for the same note). Keep these four files in sync by hand. */
+:root {
+  --background: #ffffff;
+  --surface: #f7f5f0;
+  --foreground: #2a231b;
+  --muted: #948767;
+  --border: #ded9c8;
+  --positive: #4f7a52;
+  --negative: #8c3225;
+
+  /* shadcn/ui (Base UI variant, components.json style "base-nova") token
+     bridge — deliberately derived from the warm gold/neutral palette above,
+     NOT shadcn's default oklch grayscale, so the new interactive components
+     (editor toolbar, dialogs, forms) read as part of this site rather than a
+     generic component-library default. --primary is the same warm gold used
+     as chartPalette[0] in chart-theme.ts, so buttons/links/focus rings and
+     the chart's own signature accent are the same color everywhere. */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --primary: #8a6323;
+  --primary-foreground: #fffdf8;
+  --secondary: #f0ede4;
+  --secondary-foreground: var(--foreground);
+  --muted-foreground: var(--muted);
+  --accent: #f0ede4;
+  --accent-foreground: var(--foreground);
+  --destructive: var(--negative);
+  --destructive-foreground: #fffdf8;
+  --input: var(--border);
+  --ring: var(--primary);
+  --radius: 0.5rem;
+
+  /* Shared between header-nav.tsx (min-height) and left-rail.tsx (top/height
+     offset) so the fixed-position left rail can't drift out of sync with a
+     header whose height changes later — a single source of truth for the
+     one number both components need to agree on. */
+  --header-height: 4.25rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-source-serif);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Theming system — docs/01-frontend-design-doc.md §13. Explicit
+   [data-theme="…"] attribute selectors, not a `prefers-color-scheme` media
+   query — next-themes sets this attribute on <html> and needs to be able to
+   override the OS preference when a reader explicitly picks a theme (a
+   media-query-only approach can't win against that). "system" (the default)
+   is resolved by next-themes itself to data-theme="light" or "dark" by
+   reading the OS preference at runtime — there is no [data-theme="light"]
+   block below because the bare :root above already IS the light/White
+   theme's values. */
+
+:root[data-theme="dark"] {
+  /* Black theme — deepened toward true black, not just today's softer dark,
+     per docs/01 §13: a crisper "OLED-friendly" night-reading feel while
+     staying warm-toned rather than a generic clinical gray. --surface is
+     bumped a step lighter than its original #1a1611 (2026-08-08) — every
+     floating surface (--card/--popover both alias to it) was reading as
+     "muddy," barely separated from --background, especially on popups whose
+     only edge treatment was a --border this close in value to --surface
+     itself. --background stays untouched; this is purely more contrast for
+     raised surfaces, not a reversal of the "true black" intent. */
+  --background: #0e0c0a;
+  --surface: #221d16;
+  --foreground: #f0ede4;
+  --muted: #a89f88;
+  --border: #332d22;
+  --positive: #6fa374;
+  --negative: #c9634a;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --primary: #c99a4a;
+  --primary-foreground: #0e0c0a;
+  --secondary: #211c15;
+  --secondary-foreground: var(--foreground);
+  --muted-foreground: var(--muted);
+  --accent: #211c15;
+  --accent-foreground: var(--foreground);
+  --destructive: var(--negative);
+  --destructive-foreground: #0e0c0a;
+  --input: var(--border);
+  --ring: var(--primary);
+}
+
+:root[data-theme="reading"] {
+  /* Reading theme — new, not derived from White or Black. Warm sepia/
+     parchment palette purpose-built for long-form reading (Kindle/
+     Instapaper-style), explicit opt-in only — never resolved from system
+     preference. --primary is unchanged (#8a6323 is already warm gold and
+     fits natively into a sepia palette). */
+  --background: #f4ecd8;
+  --surface: #ece2c8;
+  --foreground: #3b2f1f;
+  --muted: #8a7a5c;
+  --border: #ddcfa8;
+  --positive: #3f6b45;
+  --negative: #8c3225;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --primary: #8a6323;
+  --primary-foreground: #fffdf8;
+  --secondary: #e3d6b0;
+  --secondary-foreground: var(--foreground);
+  --muted-foreground: var(--muted);
+  --accent: #e3d6b0;
+  --accent-foreground: var(--foreground);
+  --destructive: var(--negative);
+  --destructive-foreground: #fffdf8;
+  --input: var(--border);
+  --ring: var(--primary);
+}
+
+/* Reading theme gets a slightly larger, more open article body — the whole
+   point of the theme is long-form reading comfort, not just a color swap. */
+:root[data-theme="reading"] .prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+/* Smooth theme switches rather than an instant, jarring swap — scoped to
+   just html/body (not every element) to keep this cheap, and skipped
+   entirely under prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  body {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Editorial typography pass — 65ch is the literature-cited optimum line
+   length (Bringhurst; eye-tracking studies converge on 50-75 characters),
+   not a fixed pixel width, so it scales with the reader's font size/zoom
+   (WCAG 1.4.4) rather than clipping wider on a bigger root font. Headings
+   get the serif display face (see layout.tsx's Source_Serif_4) — body copy
+   stays Geist Sans, the same "serif signals authority, sans signals
+   precision" split the FT/NYT commission bespoke type for. */
+.prose {
+  max-width: 65ch;
+  font-variant-numeric: oldstyle-nums;
+}
+
+/* The 65ch cap above is correct for READING (article pages) but wrong for
+   WRITING — post-editor.tsx's editing surface should fill whatever width
+   its container gives it, matching the Title/Subheadline inputs beside it.
+   Tailwind's `max-w-none` utility alone can't win here: this .prose rule is
+   plain unlayered CSS, and per CSS Cascade Layers, unlayered rules always
+   beat rules in a `@layer` (Tailwind's utilities, including max-w-none,
+   live in `@layer utilities`) regardless of source order. A second,
+   MORE SPECIFIC unlayered selector is what actually overrides it —
+   confirmed live 2026-08-07 (Title/Subheadline correctly filled the
+   widened /write container; the editor's own text stayed capped at 65ch
+   even with max-w-none applied, until this rule was added). */
+.prose.editor-prose {
+  max-width: none;
+}
+
+.prose :where(h2, h3, h4) {
+  font-family: var(--font-source-serif);
+  font-weight: 600;
+}
+/* Code blocks — @tailwindcss/typography's default `.prose pre` is
+   `white-space: pre` + `overflow-x: auto`, i.e. long lines scroll
+   horizontally rather than wrap. Real code sometimes benefits from that,
+   but for this app's actual usage (quant/algo snippets embedded in
+   articles, not a full IDE) a long unbroken line silently scrolling off
+   the right edge reads as broken, not intentional — confirmed live
+   2026-08-07. pre-wrap + overflow-wrap: anywhere wraps everything,
+   including a single very long token with no natural break point. */
+.prose pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Syntax highlighting colors for CodeBlockLowlight's hljs-* output classes
+   (post-editor.tsx, lowlight's "common" language bundle) — hand-mapped to
+   this site's own CSS custom properties rather than importing one of
+   highlight.js's prebuilt themes, specifically so highlighting stays
+   correct across all four themes (White/Black/Reading/System) instead of
+   a theme's own hardcoded palette clashing with ours. */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-built_in {
+  color: var(--primary);
+}
+.hljs-string,
+.hljs-attr {
+  color: var(--positive);
+}
+.hljs-comment {
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+.hljs-title,
+.hljs-name,
+.hljs-section {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.hljs-number,
+.hljs-variable,
+.hljs-template-variable {
+  color: var(--negative);
+}
+
+/* Pull-quote treatment, docs/01 §16 — large serif + a colored left border,
+   a classic editorial signal that directly reinforces "credibility over
+   social-feed noise" (design principle #1). @tailwindcss/typography's
+   default blockquote already sets the left border; overriding its color to
+   --primary and enlarging the text is what makes it read as a real
+   pull-quote rather than a generic indent. */
+/* Tables (docs/01 §5/§16) — @tailwindcss/typography styles table text but
+   not borders/header shading by default; this is what makes an inserted
+   table actually read as a table rather than plain rows of text. Scoped to
+   .prose so it only applies inside article bodies/the editor, not every
+   table on the site. */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.prose th {
+  background: var(--surface);
+  font-weight: 600;
+}
+
+/* Ticker-mention chips ($AAPL etc.) — post-editor.tsx's Mention node and
+   sanitize-html.ts's allowlist both produce/permit
+   <span data-type="mention" class="mention">. Styled distinctly from plain
+   text so a mention reads as a live reference, not a typo with a dollar
+   sign. */
+.mention {
+  color: var(--primary);
+  font-weight: 600;
+  background: color-mix(in oklch, var(--primary), transparent 90%);
+  border-radius: 0.25em;
+  padding: 0.05em 0.35em;
+}
+
+.prose blockquote {
+  font-family: var(--font-source-serif);
+  font-style: italic;
+  font-size: 1.25em;
+  border-left-color: var(--primary);
+  border-left-width: 3px;
+}
+
+/* Clap-button bounce, docs/01 §16 — a brief scale pulse on each clap,
+   skipped under prefers-reduced-motion. Toggled via a transient class (see
+   clap-button.tsx) rather than :active, since :active only lasts while the
+   pointer is actually down and wouldn't fire for keyboard activation. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes clap-bounce {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.25);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  .clap-bounce {
+    animation: clap-bounce 260ms ease-out;
+  }
+}
+
+/* Hero video overlay + text treatment — verified live 2026-08-07 against the
+   actual generated video: it loops through both bright molten-gold frames
+   and darker frames, and the original weak top-to-bottom gradient left text
+   readable only during the darker moments. Two problems, two fixes:
+   1) The overlay needed to be strong and RADIAL (centered on the text
+      block), not just a light vertical gradient — a vignette holds
+      contrast steady regardless of which frame is currently playing,
+      rather than only working for part of the loop.
+   2) The gold accent word (`together.`) was using the site's --primary
+      token, which is the SAME hue family as the video's own molten-gold
+      motif — same-hue text-on-background is close to a worst case for
+      contrast no matter how dark the overlay is. Fixed with a distinctly
+      brighter, more saturated amber (hero-accent) that reads as a
+      highlight rather than blending in, and text-shadow on both classes
+      for a hard edge against a moving, textured background — not
+      decorative, this is load-bearing for legibility. */
+.hero-overlay {
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 55%, rgba(0, 0, 0, 0.6), transparent 70%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0.42));
+}
+.hero-text-shadow {
+  text-shadow:
+    0 2px 24px rgba(0, 0, 0, 0.7),
+    0 1px 4px rgba(0, 0, 0, 0.85);
+}
+.hero-accent {
+  color: #f6c453;
+}
+
+/* Hero background video, docs/01 §14 (page.tsx) — hidden outright under
+   reduced-motion, falling back to the always-present illustration layer
+   behind it. Pure CSS, not a JS matchMedia check: works during SSR with no
+   hydration risk, and doesn't need the video to have even started loading
+   to take effect. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+}
+
+/* Landing-page hero illustration, docs/01 §14 (landing-hero-illustration.tsx)
+   — draw-in on load, then a slow idle drift. Under reduced-motion, every
+   element renders in its settled final state immediately (no dash-offset
+   hidden state, no translateY offset, no infinite loop). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sparkline-draw {
+    from {
+      stroke-dasharray: 700;
+      stroke-dashoffset: 700;
+    }
+    to {
+      stroke-dasharray: 700;
+      stroke-dashoffset: 0;
+    }
+  }
+  .sparkline-draw {
+    animation: sparkline-draw 1.8s ease-out forwards;
+  }
+
+  @keyframes candle-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 0.55;
+      transform: translateY(0);
+    }
+  }
+  .candle-rise {
+    opacity: 0;
+    animation: candle-rise 600ms ease-out forwards;
+  }
+
+  @keyframes illustration-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  .illustration-float {
+    animation: illustration-float 6s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+}
+/* Drop cap on the article's opening paragraph only — to_html() no longer
+   emits its own <h1>/subheadline (see article.py), so the first direct <p>
+   child really is the lead paragraph, wherever a lead image/heading falls
+   before it. Never applied to every paragraph — that's what makes it read
+   as an editorial flourish rather than a template default. */
+.prose > p:first-of-type::first-letter {
+  font-family: var(--font-source-serif);
+  font-weight: 700;
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.85;
+  padding-right: 0.08em;
+  padding-top: 0.03em;
+}
